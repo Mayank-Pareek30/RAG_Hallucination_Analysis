@@ -93,13 +93,13 @@ screenshots/ → Key outputs and result visualisations
 ## 🖼️ Screenshots
 
 ### Baseline vs RAG Comparison
-![Baseline vs RAG](screenshots/baseline_vs_rag.png)
+![Baseline vs RAG](Screenshots/baseline_vs_rag.png)
 
 ### Baseline vs RAG Quality Comparison
-![Baseline vs RAG Quality Comparison](screenshots/baseline_vs_rag_quality.png)
+![Baseline vs RAG Quality Comparison](Screenshots/baseline_vs_rag_quality.png)
 
 ### Evaluation Results
-![Results Table](screenshots/results_table.png)
+![Results Table](Screenshots/results_table.png)
 
 ---
 
@@ -117,7 +117,7 @@ notebooks/rag_experiment.ipynb
 👤 Author
 Mayank Pareek
 
-GitHub: https://github.com/Mayank-Pareek30/rag-hallucination-analysis
+GitHub: https://github.com/Mayank-Pareek30/RAG_Hallucination_Analysis
 
 ---
 
