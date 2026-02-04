@@ -1,0 +1,13 @@
+Title: Limitations of Retrieval-Augmented Generation
+
+Although Retrieval-Augmented Generation can reduce hallucinations, it is not a complete solution. Several limitations and failure modes must be considered when deploying RAG systems in practice.
+
+A first limitation is retrieval quality. If the retriever fails to find relevant documents, the language model will be forced to generate an answer from poor or irrelevant context. This can lead to hallucinations that appear to be grounded, because the answer is still produced in the presence of retrieved text, even though that text is not truly informative.
+
+A second issue is that the language model does not always faithfully use the evidence it receives. Even when the retriever surfaces a useful document, the model may focus on less relevant sentences, misinterpret the content, or simply ignore key details. This can result in answers that are partially aligned with the evidence but still contain incorrect or exaggerated claims.
+
+Third, RAG systems rely on the quality of the underlying corpus. If the documents themselves contain errors, outdated information, or biased perspectives, those issues will propagate into the generated answers. While retrieval can reduce hallucinations relative to unconstrained generation, it cannot correct a fundamentally low-quality knowledge base.
+
+Finally, there is a risk of users over-trusting RAG outputs. The presence of citations or retrieved passages may create an illusion of complete reliability, even though the retrieval and generation components remain fallible. For this reason, it is important to treat RAG as a hallucination mitigation strategy rather than a guarantee of truth.
+
+The project’s experimental results should therefore be interpreted carefully: improvement in supported answers is valuable, but residual hallucinations and unsupported statements must still be taken seriously.

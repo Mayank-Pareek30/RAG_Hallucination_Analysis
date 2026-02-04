@@ -1,0 +1,11 @@
+Title: Retrieval-Augmented Generation Overview
+
+Retrieval-Augmented Generation (RAG) is an architecture that combines a large language model with an external knowledge store. Instead of relying only on the parametric knowledge encoded in model weights, a RAG system retrieves relevant documents at query time and feeds them into the model as additional context. The goal is to generate answers that are both fluent and grounded in explicit evidence.
+
+The standard RAG pipeline has three main steps. First, the user asks a question. Second, a retriever searches a document collection using dense or sparse retrieval to find the most relevant passages. Third, the language model receives both the original question and the retrieved passages and produces an answer conditioned on this context.
+
+RAG is particularly useful for knowledge-intensive tasks such as open-domain question answering, technical assistance, or domain-specific support in fields like medicine, law, or finance. In these scenarios, it is unrealistic to expect a single model to memorise every fact. Instead, the model should dynamically look up information from an updatable corpus.
+
+By separating the retriever and generator, RAG offers practical advantages. The knowledge base can be updated without retraining the language model, which is expensive and time-consuming. It also provides a path towards more transparent systems, because retrieved passages can be inspected as evidence for a given answer.
+
+In this project’s prototype, the RAG pipeline uses a vector store built from a small corpus of text files. Questions are answered in two ways: directly by the language model (baseline) and via the RAG pipeline, which first retrieves relevant chunks from this corpus. The comparison between these two approaches is used to study hallucination behaviour.

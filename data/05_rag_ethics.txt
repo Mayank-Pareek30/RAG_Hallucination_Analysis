@@ -1,0 +1,13 @@
+Title: Ethical Considerations for Retrieval-Augmented Generation
+
+The introduction of Retrieval-Augmented Generation changes the ethical landscape of large language model applications but does not remove all risks. Several considerations are particularly relevant when RAG is deployed in high-stakes settings.
+
+First, RAG can increase user trust by exposing retrieved passages as evidence. While this transparency is beneficial, it can also create a false sense of security. Users may assume that every answer is fully grounded and correct simply because some supporting text is shown. In reality, the retriever might have missed important information, and the model may still misinterpret the context.
+
+Second, indexing and retrieving from private or sensitive documents raises privacy and security concerns. Organisations must ensure that the document corpus respects access controls, data protection regulations, and consent requirements. A RAG system that accidentally exposes confidential information could cause significant harm, even if its answers are factually accurate.
+
+Third, biases present in the corpus will be amplified by the RAG system. If certain perspectives or groups are underrepresented in the documents, the model’s answers will reflect that imbalance. Retrieval does not magically make the system neutral; it simply grounds the model in the patterns contained in the chosen documents.
+
+Finally, developers and practitioners have a professional responsibility to communicate the limitations of RAG systems clearly. They should avoid presenting RAG-based tools as infallible experts and should design interfaces that encourage critical thinking. Evaluation procedures must include both quantitative metrics and qualitative analysis of failures, especially hallucinations that might appear convincingly grounded.
+
+In this project, the ethical discussion focuses on how RAG affects trust, transparency, and responsibility, highlighting that technical improvements must be accompanied by careful governance.

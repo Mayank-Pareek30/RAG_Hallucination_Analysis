@@ -1,0 +1,11 @@
+Title: Dense Passage Retrieval versus BM25
+
+Retrieval quality is central to the effectiveness of Retrieval-Augmented Generation. Two common approaches are sparse retrieval, such as BM25, and dense retrieval, such as Dense Passage Retrieval (DPR).
+
+BM25 is a traditional information retrieval method based on term frequency and inverse document frequency. It represents documents and queries as bags of words and scores them according to exact token matches. BM25 works well when the query and document share many overlapping terms, but it struggles with semantic similarity when different words are used to express similar ideas.
+
+Dense Passage Retrieval takes a different approach. Instead of using sparse, token-based representations, DPR uses neural encoders to map queries and passages into dense vectors in a shared embedding space. The similarity between query and document is measured by vector distance, such as dot product or cosine similarity. This allows DPR to capture semantic relationships even when there is little lexical overlap.
+
+In open-domain question answering, dense retrieval has been shown to outperform BM25 on several benchmarks. It retrieves more semantically relevant passages, which can then be used as input to a downstream language model. This improved retrieval quality is particularly beneficial for RAG systems, where the generator’s performance depends heavily on the usefulness of the retrieved context.
+
+However, dense retrieval also has trade-offs. It typically requires more compute resources to train and may be sensitive to the domain of the training data. In some cases, hybrid approaches that combine BM25 and dense retrieval offer the best overall performance. In this project, a dense, embedding-based retriever is used via a vector store to keep the implementation simple.

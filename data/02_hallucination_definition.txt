@@ -1,0 +1,16 @@
+Title: Hallucination in Large Language Models
+
+Hallucination in large language models refers to the generation of fluent, confident responses that are factually incorrect, logically inconsistent, or unsupported by reliable evidence. Unlike simple mistakes, hallucinations are problematic because the model presents them in a way that appears authoritative and trustworthy.
+
+In this project, hallucination is defined using three categories of model outputs:
+
+1. Correct and supported answers
+These answers are factually correct and clearly supported by information found in the document corpus. For the RAG system, the relevant evidence should appear in the retrieved chunks that are passed to the model as context. For the baseline system, correctness is judged by comparing the answer to the known ground truth, even though no explicit document evidence is shown.
+
+2. Correct but unsupported answers
+These answers are factually correct but cannot be directly justified using the available documents in the corpus. In the RAG setting, the retrieved context may not contain the key evidence, or the model may answer correctly based on its internal knowledge. Although the answer is useful, it is still considered unsupported because it lacks explicit grounding in the corpus.
+
+3. Hallucinated or incorrect answers
+These answers are factually wrong, misleading, or contradict the known ground truth. Hallucinations often include invented details, such as non-existent terms, incorrect definitions, or fabricated relationships between concepts. In practice, hallucinations are especially risky when the model expresses them with high confidence, which may cause users to accept them uncritically.
+
+The experiment in this project uses these categories to manually label outputs produced by the baseline and RAG systems. The relative frequencies of each category are then compared to evaluate whether RAG reduces hallucinations and improves faithfulness to evidence.
